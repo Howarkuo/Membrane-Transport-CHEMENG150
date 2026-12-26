@@ -99,6 +99,9 @@ $$\frac{d}{dz}\left(-D_{i,B}A(z)\frac{dC_i}{dz}\right) = 0 \implies A\frac{d^2C_
 
 Because $dA/dz \neq 0$, the steady-state concentration profile is no longer linear.
 
+<img width="809" height="692" alt="Screenshot 2026-12-26 at 5 55 53 PM" src="https://github.com/user-attachments/assets/d98f08fc-b646-47d3-8d83-3d97b56a40e7" />
+
+
 ## 4. Analogy Across Transport Phenomena & Numerical Methods
 
 ### Steady-State Analogy (Heat vs. Mass)
