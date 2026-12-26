@@ -199,6 +199,9 @@ $$Pe_m = \frac{|v_z|l}{D_{i,B}}$$
 
 ## 7. Convection Notation, Pressure Coupling & Concentration Polarization
 
+<img width="773" height="499" alt="Screenshot 2026-12-26 at 5 48 32 PM" src="https://github.com/user-attachments/assets/1d3cf4a3-a285-4e57-b65c-144c71effc52" />
+
+
 The TFF concentration-polarization equation and the general mass-transfer convection equation describe the same physical mechanism using different notation. The key is to separate **what drives the fluid motion** from **how much solute the moving fluid carries**.
 
 ### 7.1 Comparing the Two Equations
@@ -218,8 +221,7 @@ $$
 \underbrace{\frac{\mathrm{mol}}{\mathrm{m^3}}}_{C_i}
 \times
 \underbrace{\frac{\mathrm{m}}{\mathrm{s}}}_{v_z}
-=
-\underbrace{\frac{\mathrm{mol}}{\mathrm{m^2\,s}}}_{N_{i,\mathrm{conv}}}
+=\underbrace{\frac{\mathrm{mol}}{\mathrm{m^2\,s}}}_{N_{i,\mathrm{conv}}}
 $$
 
 ### 7.2 Where Pressure Difference Enters
