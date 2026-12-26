@@ -220,11 +220,11 @@ While introductory lectures (such as MIT TFF notes covering pressure-controlled 
 
 1. **Continuity equation (conservation of mass):**
 
-   $$
-   \nabla\cdot\mathbf{u} = 0
-   $$
+$$
+\nabla\cdot\mathbf{u} = 0
+$$
 
-   For incompressible flow through a hollow fiber of internal diameter $d$, axial flow rate $Q(z)$, and local permeate flux $J$:
+For incompressible flow through a hollow fiber of internal diameter $d$, axial flow rate $Q(z)$, and local permeate flux $J$:
 
    $$
    \frac{dQ}{dz} = -\pi d J
@@ -232,15 +232,15 @@ While introductory lectures (such as MIT TFF notes covering pressure-controlled 
 
 2. **Navier–Stokes (conservation of momentum):**
 
-   $$
-   \rho\left(\frac{\partial\mathbf{u}}{\partial t} + \mathbf{u}\cdot\nabla\mathbf{u}\right) = -\nabla P + \mu\nabla^2\mathbf{u}
-   $$
+$$
+\rho\left(\frac{\partial\mathbf{u}}{\partial t} + \mathbf{u}\cdot\nabla\mathbf{u}\right) = -\nabla P + \mu\nabla^2\mathbf{u}
+$$
 
-   Under steady, locally fully developed laminar flow in a circular fiber:
+Under steady, locally fully developed laminar flow in a circular fiber:
 
-   $$
-   \frac{dP}{dz} = -\frac{128\mu Q(z)}{\pi d^4}, \qquad \tau_w = \frac{32\mu Q(z)}{\pi d^3}
-   $$
+$$
+\frac{dP}{dz} = -\frac{128\mu Q(z)}{\pi d^4}, \qquad \tau_w = \frac{32\mu Q(z)}{\pi d^3}
+$$
 
 
 <img width="815" height="402" alt="Screenshot 2026-12-26 at 5 33 57 PM" src="https://github.com/user-attachments/assets/2fa0facb-c096-4dff-b113-edac2d4414f4" />
@@ -250,23 +250,23 @@ While introductory lectures (such as MIT TFF notes covering pressure-controlled 
 
 4. **Darcy's law (porous media transport):**
 
-   $$
-   J = \frac{TMP - \sigma\Delta\pi}{\mu(R_m + R_c + R_f)}
-   $$
+$$
+J = \frac{TMP - \sigma\Delta\pi}{\mu(R_m + R_c + R_f)}
+$$
 
-   where $R_m$ is membrane resistance, $R_c$ is cake resistance, $R_f$ is other fouling resistance, $\sigma$ is the reflection coefficient, $\Delta\pi$ is osmotic pressure difference, and $\mu$ is fluid viscosity.
+where $R_m$ is membrane resistance, $R_c$ is cake resistance, $R_f$ is other fouling resistance, $\sigma$ is the reflection coefficient, $\Delta\pi$ is osmotic pressure difference, and $\mu$ is fluid viscosity.
 
 5. **Convection–diffusion equation (concentration polarization):**
 
-   $$
-   \frac{\partial C}{\partial t} + \mathbf{u}\cdot\nabla C = \nabla\cdot(D_{\mathrm{eff}}\nabla C)
-   $$
+$$
+\frac{\partial C}{\partial t} + \mathbf{u}\cdot\nabla C = \nabla\cdot(D_{\mathrm{eff}}\nabla C)
+$$
 
-   Under steady-state 1D film theory with complete retention, $JC = D\frac{dC}{dx}$ integrates to:
+Under steady-state 1D film theory with complete retention, $JC = D\frac{dC}{dx}$ integrates to:
 
-   $$
-   J_{\lim} = k_m\ln\left(\frac{C_g}{C_b}\right)
-   $$
+$$
+J_{\lim} = k_m\ln\left(\frac{C_g}{C_b}\right)
+$$
 
 ### Particle Transport Physics (Beyond Molecular Diffusion)
 
@@ -274,21 +274,21 @@ For microbial fermentation and cell harvesting (e.g., bacteria or yeast), molecu
 
 * **Brownian diffusion** (Stokes–Einstein for spherical particles of radius $a$):
 
-  $$
-  D_B = \frac{k_B T}{6\pi\mu a}
-  $$
+$$
+D_B = \frac{k_B T}{6\pi\mu a}
+$$
 
 * **Shear-induced diffusion** (scaling with shear rate $\dot{\gamma}$ and volume fraction $\phi$):
 
-  $$
-  D_{\mathrm{shear}} \sim K a^2\dot{\gamma}\phi
-  $$
+$$
+D_{\mathrm{shear}} \sim K a^2\dot{\gamma}\phi
+$$
 
 * **Effective diffusivity model:**
 
-  $$
-  D_{\mathrm{eff}} = D_B + D_{\mathrm{shear}}
-  $$
+$$
+D_{\mathrm{eff}} = D_B + D_{\mathrm{shear}}
+$$
 
 * **Hydrodynamic lift:** Lateral migration away from the wall, often represented as an additional migration velocity term in the convection–diffusion equation.
 
