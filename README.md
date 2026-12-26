@@ -1,7 +1,8 @@
 # Membrane-Transport-CHEMENG150
 
 
-- **Chapter:** Differential Shell Balances in Transport Phenomena
+- **Contents:**
+  - Differential Shell Balances in Transport Phenomena
   - Steady-State Momentum Transfer
   - Steady-State Heat Conduction
   - Steady-State Molecular Diffusion
