@@ -1,5 +1,14 @@
 # Membrane-Transport-CHEMENG150
 
+
+- **Chapter:** Differential Shell Balances in Transport Phenomena
+  - Steady-State Momentum Transfer
+  - Steady-State Heat Conduction
+  - Steady-State Molecular Diffusion
+  - Mass Transfer Through Variable Cross-Section Membranes
+  - Coupled Convection–Diffusion Transport
+  - Pressure-Driven Membrane Separation
+
 ## Membrane Transport & Differential Shell Balances
 
 How do we predict the amount of liquid passing through a membrane while retaining cells or other biological materials? In practice, modeling membrane filtration—such as tangential flow filtration (TFF)—requires coupling fluid mechanics, mass transfer, and membrane-specific transport.
@@ -185,15 +194,132 @@ $$Pe_m = \frac{|v_z|l}{D_{i,B}}$$
 - $Pe_m \approx 1$: both mechanisms are significant.
 - $Pe_m \gg 1$: convection-dominated.
 
-## 7. Suggested Study Note Organization
 
-- **Chapter:** Differential Shell Balances in Transport Phenomena
-  - Steady-State Momentum Transfer
-  - Steady-State Heat Conduction
-  - Steady-State Molecular Diffusion
-  - Mass Transfer Through Variable Cross-Section Membranes
-  - Coupled Convection–Diffusion Transport
-  - Pressure-Driven Membrane Separation
+
+## 7. Convection Notation, Pressure Coupling & Concentration Polarization
+
+The TFF concentration-polarization equation and the general mass-transfer convection equation describe the same physical mechanism using different notation. The key is to separate **what drives the fluid motion** from **how much solute the moving fluid carries**.
+
+### 7.1 Comparing the Two Equations
+
+- **TFF concentration polarization:** $J_{\mathrm{conv}} = J C(x)$, where $J$ is the permeate velocity and $C(x)$ is the local concentration.
+- **General mass transfer:** $N_{i,\mathrm{conv}} = C_i v_z$, where $v_z$ is the bulk fluid velocity and $C_i$ is the species concentration.
+
+Both originate from:
+
+$$
+\boxed{\text{Convective solute flux} = \text{Concentration} \times \text{Fluid velocity}}
+$$
+
+Dimensional check:
+
+$$
+\underbrace{\frac{\mathrm{mol}}{\mathrm{m^3}}}_{C_i}
+\times
+\underbrace{\frac{\mathrm{m}}{\mathrm{s}}}_{v_z}
+=
+\underbrace{\frac{\mathrm{mol}}{\mathrm{m^2\,s}}}_{N_{i,\mathrm{conv}}}
+$$
+
+### 7.2 Where Pressure Difference Enters
+
+Pressure difference determines the fluid velocity through Darcy's law:
+
+$$
+\boxed{J_v = \frac{k}{\mu L}\Delta P}
+$$
+
+The moving fluid then carries the solute:
+
+$$
+N_{i,\mathrm{conv}} = C_i J_v
+$$
+
+Substituting Darcy's law gives:
+
+$$
+\boxed{N_{i,\mathrm{conv}} = C_i\frac{k}{\mu L}\Delta P}
+$$
+
+Concentration and pressure difference are therefore not competing explanations for convection; they describe different stages of the same coupled process:
+
+| Stage | Role | Expression |
+| ----- | ----- | ----- |
+| Driving force | Pressure difference | $\Delta P$ |
+| Momentum transport | Darcy's law | $J_v = \dfrac{k\Delta P}{\mu L}$ |
+| Fluid motion carries solute | Convective flux | $N_{i,\mathrm{conv}} = C_i J_v$ |
+| Convective mass transfer | Coupled form | $N_{i,\mathrm{conv}} = \dfrac{C_i k\Delta P}{\mu L}$ |
+
+### 7.3 Convection vs. Diffusion in TFF
+
+- **Convection** (driven by bulk fluid movement toward the membrane): $N_{\mathrm{conv}} = C J_v$
+- **Diffusion** (driven by the concentration gradient): $N_{\mathrm{diff}} = -D\frac{dC}{dx}$
+
+Combined solute transport:
+
+$$
+\boxed{N_i = \underbrace{-D\frac{dC}{dx}}_{\text{Diffusion}} + \underbrace{C J_v}_{\text{Convection}}}
+$$
+
+Substituting Darcy's law for the fluid velocity in the ideal pressure-driven case:
+
+$$
+\boxed{N_i = -D\frac{dC}{dx} + C\frac{k\Delta P}{\mu L}}
+$$
+
+This directly links momentum transfer and mass transfer.
+
+### 7.4 Why Concentration Polarization Occurs
+
+If the membrane completely rejects the solute, steady state requires zero net solute transport through the membrane ($N_i = 0$):
+
+$$
+-D\frac{dC}{dx} + C J_v = 0 \implies C J_v = D\frac{dC}{dx}
+$$
+
+Integrating across a boundary layer of thickness $\delta$ from bulk concentration $C_b$ to wall concentration $C_w$ gives:
+
+$$
+\boxed{J_v = \frac{D}{\delta}\ln\frac{C_w}{C_b}}
+$$
+
+Pressure-driven convection pushes solute toward the membrane, while diffusion moves solute back toward the bulk fluid.
+
+### 7.5 Numerical Example
+
+Suppose:
+
+- Fluid velocity: $J_v = 2 \times 10^{-6}\ \mathrm{m/s}$
+- Solute concentration: $C = 100\ \mathrm{mol/m^3}$
+
+Then:
+
+$$
+N_{\mathrm{conv}} = C J_v = 100(2 \times 10^{-6}) = 2 \times 10^{-4}\ \mathrm{mol/(m^2\cdot s)}
+$$
+
+- Doubling $\Delta P$ (at constant hydraulic resistance) doubles the convective flux.
+- Doubling $C$ (at constant velocity) also doubles the convective flux.
+
+### 7.6 Fundamental Transport Phenomena Comparison
+
+| Transport Mechanism | Governing Law | Driving Force |
+| ----- | ----- | ----- |
+| Viscous momentum transport | $\tau = \mu\,\dfrac{du}{dy}$ | Velocity gradient |
+| Pressure-driven porous flow | $J_v = -\dfrac{k}{\mu}\dfrac{dP}{dx}$ | Pressure gradient |
+| Molecular mass diffusion | $N_{\mathrm{diff}} = -D\dfrac{dC}{dx}$ | Concentration gradient |
+| Convective mass transport | $N_{\mathrm{conv}} = C v$ | Bulk fluid motion |
+| Heat conduction | $q = -k_T\dfrac{dT}{dx}$ | Temperature gradient |
+| Convective energy transport | $q_{\mathrm{conv}} = \rho c_p v(T - T_{\mathrm{ref}})$ | Bulk fluid motion |
+
+Key takeaways:
+
+- **Darcy's law** explains why and how fast the fluid moves.
+- **Fick's law** explains how solute diffuses relative to the fluid.
+- **Convective mass flux** explains how much solute is carried by the moving fluid.
+- None of $Cv$, Darcy's law, or Fick's law are inherently restricted to steady state; the steady-state assumption enters when solving the conservation equation and deriving the integrated limiting-flux expression.
+
+## 8. Suggested Study Note Organization
 
 ## 8. Tangential Flow Filtration (TFF) Limits & Coupled Modeling
 
