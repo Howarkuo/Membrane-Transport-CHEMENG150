@@ -39,6 +39,9 @@ $$\Delta\mu_i \approx \bar{V}_i\Delta P + RT\ln\left(\frac{a_{i,2}}{a_{i,1}}\rig
 - **Dialysis:** Relies primarily on a concentration gradient rather than pressure-driven filtration.
 
 ## 3. Steady-State 1D Diffusion via Differential Shell Balance
+<img width="837" height="496" alt="Screenshot 2026-12-26 at 5 29 11 PM" src="https://github.com/user-attachments/assets/bcf02cda-da06-4e66-ae2e-707fc481ba93" />
+<img width="820" height="425" alt="Screenshot 2026-12-26 at 5 28 48 PM" src="https://github.com/user-attachments/assets/5a4fc36d-c19c-488c-934d-e003efab7984" />
+
 
 The **Differential Shell Balance Method** establishes a local conservation equation over an infinitesimal control volume of thickness $\Delta z$ inside the membrane ($z \in [0, l]$), then integrates across the domain.
 
@@ -191,3 +194,148 @@ $$Pe_m = \frac{|v_z|l}{D_{i,B}}$$
   - Mass Transfer Through Variable Cross-Section Membranes
   - Coupled Convection–Diffusion Transport
   - Pressure-Driven Membrane Separation
+
+## 8. Tangential Flow Filtration (TFF) Limits & Coupled Modeling
+
+<img width="834" height="562" alt="Screenshot 2026-12-26 at 5 31 07 PM" src="https://github.com/user-attachments/assets/96a0ce9f-daa3-4714-93d7-55e8fab39979" />
+
+
+While introductory lectures (such as MIT TFF notes covering pressure-controlled to mass-transfer-controlled transitions) capture the baseline flux–TMP behavior, real hollow-fiber TFF systems are governed by competing hydraulic, thermodynamic, hydrodynamic, and fouling limits.
+
+<img width="862" height="601" alt="Screenshot 2026-12-26 at 5 33 19 PM" src="https://github.com/user-attachments/assets/7d529348-5b8e-4e98-a0f1-2cbe7e5d6830" />
+<img width="830" height="660" alt="Screenshot 2026-12-26 at 5 33 00 PM" src="https://github.com/user-attachments/assets/fa158a62-ba76-47fa-aef0-a610ccce9506" />
+
+### Physical Limitations of TFF
+
+| Limiting Mechanism | Governing Physics | Typical Lecture Coverage |
+| ----- | ----- | ----- |
+| Hydraulic resistance | Darcy's law | Basic resistance form |
+| Osmotic pressure | Thermodynamics | Partial / simplified |
+| Concentration polarization | Convection–diffusion | Film-theory limiting flux |
+| Cake formation, compression, and pore blockage | Porous media & particle transport | Partial |
+| Axial pressure drop and wall shear | Navier–Stokes equations | Not detailed |
+| Time-dependent fouling | Dynamic mass balance | Not derived |
+
+### Fundamental Governing Equations
+
+1. **Continuity equation (conservation of mass):**
+
+   $$
+   \nabla\cdot\mathbf{u} = 0
+   $$
+
+   For incompressible flow through a hollow fiber of internal diameter $d$, axial flow rate $Q(z)$, and local permeate flux $J$:
+
+   $$
+   \frac{dQ}{dz} = -\pi d J
+   $$
+
+2. **Navier–Stokes (conservation of momentum):**
+
+   $$
+   \rho\left(\frac{\partial\mathbf{u}}{\partial t} + \mathbf{u}\cdot\nabla\mathbf{u}\right) = -\nabla P + \mu\nabla^2\mathbf{u}
+   $$
+
+   Under steady, locally fully developed laminar flow in a circular fiber:
+
+   $$
+   \frac{dP}{dz} = -\frac{128\mu Q(z)}{\pi d^4}, \qquad \tau_w = \frac{32\mu Q(z)}{\pi d^3}
+   $$
+
+
+<img width="815" height="402" alt="Screenshot 2026-12-26 at 5 33 57 PM" src="https://github.com/user-attachments/assets/2fa0facb-c096-4dff-b113-edac2d4414f4" />
+
+
+
+
+4. **Darcy's law (porous media transport):**
+
+   $$
+   J = \frac{TMP - \sigma\Delta\pi}{\mu(R_m + R_c + R_f)}
+   $$
+
+   where $R_m$ is membrane resistance, $R_c$ is cake resistance, $R_f$ is other fouling resistance, $\sigma$ is the reflection coefficient, $\Delta\pi$ is osmotic pressure difference, and $\mu$ is fluid viscosity.
+
+5. **Convection–diffusion equation (concentration polarization):**
+
+   $$
+   \frac{\partial C}{\partial t} + \mathbf{u}\cdot\nabla C = \nabla\cdot(D_{\mathrm{eff}}\nabla C)
+   $$
+
+   Under steady-state 1D film theory with complete retention, $JC = D\frac{dC}{dx}$ integrates to:
+
+   $$
+   J_{\lim} = k_m\ln\left(\frac{C_g}{C_b}\right)
+   $$
+
+### Particle Transport Physics (Beyond Molecular Diffusion)
+
+For microbial fermentation and cell harvesting (e.g., bacteria or yeast), molecular diffusion alone often underpredicts back-transport:
+
+* **Brownian diffusion** (Stokes–Einstein for spherical particles of radius $a$):
+
+  $$
+  D_B = \frac{k_B T}{6\pi\mu a}
+  $$
+
+* **Shear-induced diffusion** (scaling with shear rate $\dot{\gamma}$ and volume fraction $\phi$):
+
+  $$
+  D_{\mathrm{shear}} \sim K a^2\dot{\gamma}\phi
+  $$
+
+* **Effective diffusivity model:**
+
+  $$
+  D_{\mathrm{eff}} = D_B + D_{\mathrm{shear}}
+  $$
+
+* **Hydrodynamic lift:** Lateral migration away from the wall, often represented as an additional migration velocity term in the convection–diffusion equation.
+
+### Cake Formation and Dynamic Fouling
+
+Let $m_c$ be cake mass per unit membrane area. A deposition–detachment balance is:
+
+$$
+\frac{dm_c}{dt} = \eta J C_b - k_{\mathrm{det}}(\tau_w)m_c
+$$
+
+With specific cake resistance $\alpha$ and a compressible-cake power law:
+
+$$
+R_c = \alpha m_c, \qquad \alpha = \alpha_0\left(\frac{\Delta P_c}{P_{\mathrm{ref}}}\right)^s
+$$
+
+Substituting into Darcy's law yields a time-dependent flux model:
+
+$$
+J(t) = \frac{TMP - \sigma\Delta\pi}{\mu\left[R_m + \alpha m_c(t) + R_f(t)\right]}
+$$
+
+### Critical Flux vs. Limiting Flux
+
+| Property | Critical Flux ($J_{\mathrm{crit}}$) | Limiting Flux ($J_{\lim}$) |
+| ----- | ----- | ----- |
+| Meaning | Threshold for detectable or significant fouling | Approximate maximum steady flux under mass-transfer limits |
+| Dominant physics | Particle deposition and adhesion | Concentration polarization and back-transport |
+| Engineering role | Sustainable operating window (e.g., perfusion) | Upper-bound capacity estimate |
+| Typical determination | Flux-stepping experiments | Flux–TMP curves or transport models |
+
+*Illustrative reference point:* With $TMP = 0.80\text{ bar}$, clean permeance $= 60\text{ LMH/bar}$ (hydraulic flux $\approx 48.0\text{ LMH}$), $C_b = 20\text{ g/L}$, $C_g = 100\text{ g/L}$, and $k_m = 12\text{ LMH}$, the film-theory limit is $J_{\lim} = 12\ln(100/20) \approx 19.3\text{ LMH}$. If an assumed $J_{\mathrm{crit}} = 12.0\text{ LMH}$ is exceeded, fouling accumulation becomes a primary operational concern.
+
+### Multi-Level Simulation Roadmap
+
+| Level | Model Scope | Core Equations / Couplings |
+| ----- | ----- | ----- |
+| 1 | Membrane sizing | Overall mass balance, Darcy's law |
+| 2 | Steady-state filtration limit | Convection–diffusion, concentration polarization |
+| 3 | Spatial hollow-fiber simulation | Navier–Stokes, continuity, axial $TMP(z)$, local $J(z)$ |
+| 4 | Dynamic fouling simulation | Particle transport, cake mass balance, $R_c(z,t)$, $R_f(z,t)$ |
+
+In a fully coupled spatial–temporal formulation:
+
+$$
+J(z,t) = \frac{TMP(z,t) - \sigma\Delta\pi}{\mu\left[R_m + R_c(z,t) + R_f(z,t)\right]}, \qquad Q_p(t) = \int_A J(z,t)\,dA
+$$
+
+where local permeate flux feeds back into fiber continuity, concentration polarization, and dynamic cake evolution.
