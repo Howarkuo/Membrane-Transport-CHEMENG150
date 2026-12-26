@@ -325,9 +325,166 @@ Key takeaways:
 - **Convective mass flux** explains how much solute is carried by the moving fluid.
 - None of $Cv$, Darcy's law, or Fick's law are inherently restricted to steady state; the steady-state assumption enters when solving the conservation equation and deriving the integrated limiting-flux expression.
 
-## 8. Suggested Study Note Organization
+## 8. Equivalence of Velocity-Based and Molar-Flux-Based Flux Equations
 
-## 8. Tangential Flow Filtration (TFF) Limits & Coupled Modeling
+The two forms of the binary convective–diffusive flux equation are mathematically equivalent provided $v_z$ is defined as the **molar-average velocity** of the mixture ($v^*$):
+
+- **Equation 1 — velocity-based expression:**
+
+$$
+\boxed{N_{i,z} = -D_{i,B}\frac{dC_i}{dz} + C_i v_z}
+$$
+
+- **Equation 2 — molar-flux-based expression:**
+
+$$
+\boxed{N_{i,z} = -D_{i,B}\frac{dC_i}{dz} + x_i(N_{i,z} + N_{B,z})}
+$$
+
+### 8.1 Physical Quantities
+
+| Symbol | Physical Meaning | Units |
+| ----- | ----- | ----- |
+| $C_i$ | Solute molar concentration | $\text{mol/m}^3$ |
+| $C_B$ | Solvent molar concentration | $\text{mol/m}^3$ |
+| $C_T = C_i + C_B$ | Total molar concentration | $\text{mol/m}^3$ |
+| $x_i = C_i / C_T$ | Solute mole fraction | Dimensionless |
+| $v_i$ | Average velocity of species $i$ | $\text{m/s}$ |
+| $v_B$ | Average velocity of solvent $B$ | $\text{m/s}$ |
+| $v^*$ | Molar-average mixture velocity | $\text{m/s}$ |
+| $N_i$ | Total molar flux of species $i$ | $\text{mol/(m}^2\cdot\text{s)}$ |
+| $J_i$ | Diffusive molar flux relative to $v^*$ | $\text{mol/(m}^2\cdot\text{s)}$ |
+
+### 8.2 Molecular Diffusion vs. Convection
+
+For solute $i$ in solvent $B$:
+
+$$
+\underbrace{N_i}_{\text{Total flux}} = \underbrace{J_i}_{\text{Diffusion}} + \underbrace{C_i v^*}_{\text{Convection}}
+$$
+
+- **Diffusion:** Molecular movement relative to the bulk mixture, producing net transport down a concentration gradient under Fickian assumptions.
+- **Convection:** Bulk motion of the fluid mixture carrying the solute along with it.
+
+Both contribute to the total solute flux measured from a stationary reference frame.
+
+### 8.3 Mathematical Derivation of Equivalence
+
+1. **Individual species fluxes:**
+
+$$
+N_i = C_i v_i, \qquad N_B = C_B v_B, \qquad N_T = N_i + N_B
+$$
+
+2. **Molar-average velocity:**
+
+$$
+\boxed{v^* = \frac{C_i v_i + C_B v_B}{C_i + C_B} = \frac{N_i + N_B}{C_T}}
+$$
+
+3. **Substitute into the convection term:**
+
+$$
+N_{i,\mathrm{conv}} = C_i v^* = C_i\left(\frac{N_i + N_B}{C_T}\right) \implies \boxed{C_i v^* = x_i(N_i + N_B)}
+$$
+
+4. **Substitute back into the total flux equation:**
+
+$$
+\boxed{N_i = -D_{i,B}\frac{dC_i}{dz} + x_i(N_i + N_B)}
+$$
+
+### 8.4 Origin of the Diffusion Term
+
+By definition, diffusive molar flux is measured relative to $v^*$:
+
+$$
+J_i = C_i(v_i - v^*) = C_i v_i - C_i v^* = N_i - C_i v^* \implies \boxed{N_i = J_i + C_i v^*}
+$$
+
+For binary Fickian diffusion at constant total molar concentration:
+
+$$
+J_i = -C_T D_{i,B}\frac{dx_i}{dz} = -D_{i,B}\frac{dC_i}{dz} \implies \boxed{N_i = \underbrace{-D_{i,B}\frac{dC_i}{dz}}_{\text{Fickian diffusion}} + \underbrace{C_i v^*}_{\text{Bulk convection}}}
+$$
+
+### 8.5 Three Classical Physical Scenarios
+
+- **Case A — Equimolar counterdiffusion ($N_i = -N_B$):** $N_i + N_B = 0 \implies v^* = 0$, reducing to pure diffusion:
+
+$$
+\boxed{N_i = -D_{i,B}\frac{dC_i}{dz}}
+$$
+
+- **Case B — Diffusion through stagnant solvent $B$ ($N_B = 0$):** Substituting into the general equation gives the Stefan-flow correction:
+
+$$
+N_i = -D_{i,B}\frac{dC_i}{dz} + x_i N_i \implies \boxed{N_i = -\frac{D_{i,B}}{1 - x_i}\frac{dC_i}{dz}}
+$$
+
+  For a dilute solute ($x_i \ll 1$), $(1 - x_i)^{-1} \approx 1$, so $N_i \approx -D_{i,B}\frac{dC_i}{dz}$.
+
+- **Case C — Pressure-driven membrane transport ($N_i + N_B \neq 0$):** Approximating the mixture molar-average velocity by the Darcy velocity $v_z = -\frac{k}{\mu}\frac{dP}{dz}$ yields:
+
+$$
+\boxed{N_i = -D_{i,B}\frac{dC_i}{dz} - \frac{k C_i}{\mu}\frac{dP}{dz}}
+$$
+
+  | Contribution | Driving Force | Equation |
+  | ----- | ----- | ----- |
+  | Diffusion | Concentration gradient | Fick's law |
+  | Convection | Pressure gradient (in this model) | Darcy's law |
+  | Total solute transport | Both | Combined flux equation |
+
+  *(For selective membranes, additional corrections for solute hindrance, partitioning, and osmotic pressure may be required.)*
+
+### 8.6 Worked Flux Example: Diffusion vs. Convection
+
+Consider a simplified membrane with:
+
+- $D_{i,B} = 10^{-10}\ \text{m}^2/\text{s}$
+- $l = 100\ \mu\text{m}$
+- Local solute concentration $C_i = 5\ \text{mol/m}^3$
+- Concentration gradient $dC_i/dz = -10^5\ \text{mol/m}^4$
+
+At a bulk fluid velocity of $v^* = 1.0\ \mu\text{m/s}$ ($1.0 \times 10^{-6}\ \text{m/s}$):
+
+- **Diffusion flux:** $-D_{i,B}\frac{dC_i}{dz} = 1.00 \times 10^{-5}\ \text{mol/(m}^2\cdot\text{s)}$ (66.7% of total)
+- **Convection flux:** $C_i v^* = 5.00 \times 10^{-6}\ \text{mol/(m}^2\cdot\text{s)}$ (33.3% of total)
+- **Total molar flux:** $N_i = 1.50 \times 10^{-5}\ \text{mol/(m}^2\cdot\text{s)}$
+- **Mass-transfer Péclet number:** $Pe_m = \frac{|v^*|l}{D_{i,B}} = \frac{(1.0 \times 10^{-6})(1.0 \times 10^{-4})}{10^{-10}} = 1.0$
+
+Even when the solute concentration is dilute, convection can be significant if solvent velocity is sufficiently large.
+
+### 8.7 Scaling Criterion & Equation Hierarchy
+
+Assuming $x_i(N_i + N_B) \approx 0$ solely from dilute concentration is not always sufficient in pressure-driven membrane systems. Use the mass-transfer Péclet number:
+
+$$
+\boxed{Pe_m = \frac{|v^*|l}{D_{i,B}}}
+$$
+
+| Condition | Dominant Mechanism |
+| ----- | ----- |
+| $Pe_m \ll 1$ | Diffusion |
+| $Pe_m \sim 1$ | Diffusion and convection |
+| $Pe_m \gg 1$ | Convection on the characteristic length scale |
+
+Equation hierarchy for TFF modeling:
+
+- **Conservation law:** $\frac{\partial C_i}{\partial t} = -\nabla\cdot N_i + R_i$
+- **General species flux:** $N_i = J_i + C_i v^*$
+- **Mass transfer (Fick's law):** $J_i = -D_i\nabla C_i$
+- **Momentum transfer (Darcy's law):** $v = -\frac{k}{\mu}\nabla P$
+- **Coupled transport model** (with consistent effective properties and velocity definitions):
+
+$$
+\frac{\partial C_i}{\partial t} = \nabla\cdot\left(D_i\nabla C_i + \frac{k C_i}{\mu}\nabla P\right) + R_i
+$$
+
+
+
+## 9. Tangential Flow Filtration (TFF) Limits & Coupled Modeling
 
 <img width="834" height="562" alt="Screenshot 2026-12-26 at 5 31 07 PM" src="https://github.com/user-attachments/assets/96a0ce9f-daa3-4714-93d7-55e8fab39979" />
 
