@@ -63,7 +63,7 @@ $$\text{Conservation law} \to \text{Differential control volume} \to \text{Const
 
 1. **Finite shell balance** (no reaction, steady state, constant cross-sectional area $A$):
    $$N_i(z)A - N_i(z+\Delta z)A = 0$$
-2. **Differential limit** (divide by $A\Delta z$, take $\Delta z \to 0$):
+2. **Differential limit** (divide by the **volume** $A\Delta z$, take $\Delta z \to 0$, first principle of differential in calculus):
    $$\lim_{\Delta z \to 0}\frac{N_i(z+\Delta z)-N_i(z)}{\Delta z} = 0 \implies \frac{dN_i}{dz} = 0$$
 3. **Constitutive equation** (Fick's first law with constant diffusivity $D_{i,B}$):
    $$N_i = -D_{i,B}\frac{dC_i}{dz} \implies \frac{d^2C_i}{dz^2} = 0$$
