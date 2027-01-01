@@ -1,5 +1,14 @@
 # Membrane-Transport-CHEMENG150
 
+## Step of Transport Phenomena:
+1. Select the coordinate system and control volume.
+2. Write the conservation equation.
+3. Introduce the constitutive transport law.
+4. Apply physical assumptions.
+5. Obtain the governing differential equation.
+6. Integrate and apply boundary conditions.
+7. Calculate flux and total transfer rate.
+8. Couple the result to a dynamic mass or energy balance if necessary.
 
 - **Contents:**
   - Differential Shell Balances in Transport Phenomena
